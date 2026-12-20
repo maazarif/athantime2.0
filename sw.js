@@ -1,5 +1,5 @@
 // AthanTime 2.0 service worker: offline cache + notification clicks
-const CACHE = "athantime2-v6";
+const CACHE = "athantime2-v7";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
@@ -8,6 +8,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET") return;
+  if (url.pathname.includes("/app/")) return; // the Flutter preview handles its own files
   if (url.origin === location.origin) {
     // network first for our own files so updates arrive, cache as fallback
     e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; })

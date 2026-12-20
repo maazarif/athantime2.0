@@ -100,7 +100,8 @@ jobs:
             python3 tool/patch_platforms.py
           fi
       - run: flutter pub get
-      - run: flutter build web --release --base-href /athantime2.0/app/
+      # Bundle the rendering engine with the site (no Google CDN) and skip Flutter's deprecated service worker.
+      - run: flutter build web --release --base-href /athantime2.0/app/ --no-web-resources-cdn --pwa-strategy=none
       - name: Publish to the site's /app/ folder
         run: |
           rm -rf ../app && cp -R build/web ../app
