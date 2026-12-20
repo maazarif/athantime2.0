@@ -100,9 +100,9 @@ class Notifier {
             pr.key == 'sunrise' ? 'Sunrise at ${hm(at)}. Fajr time has ended.' : "It's time for ${pr.name} · ${hm(at)}"
           ),
         ];
-        for (final (when, title, body) in entries) {
-          if (!when.isAfter(now) || id >= _maxPending) continue;
-          await _schedule(id++, title, body, when, a.mode);
+        for (final (at2, title, body) in entries) {
+          if (!at2.isAfter(now) || id >= _maxPending) continue;
+          await _schedule(id++, title, body, at2, a.mode);
         }
       }
     }
