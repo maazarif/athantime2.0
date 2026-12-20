@@ -26,3 +26,6 @@ python3 tool/patch_platforms.py
 `.github/workflows/flutter.yml` analyzes, runs the tests, builds a release APK (downloadable from the run page), and checks that the iOS app compiles.
 
 To install on an iPhone you need Xcode and an Apple ID: open `ios/Runner.xcworkspace`, choose your team under Signing, and run on your phone.
+
+## Web preview
+Each push to `flutter/` also builds the app for the web and publishes it to **https://maazarif.github.io/athantime2.0/app/**. The preview can't send notifications. Everything else works, with city search going through OpenStreetMap.

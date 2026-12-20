@@ -1,5 +1,6 @@
 import 'dart:io' show Platform;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
@@ -18,8 +19,11 @@ class Notifier {
   // iOS keeps at most 64 pending notifications, so stay under that.
   static const _maxPending = 60;
 
+  /// The web preview has no system notifications.
+  static bool get supported => !kIsWeb;
+
   Future<void> init() async {
-    if (_ready) return;
+    if (_ready || !supported) return;
     tzdata.initializeTimeZones();
     const settings = InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
@@ -35,6 +39,7 @@ class Notifier {
 
   /// Asks for permission. Returns true if alerts are allowed.
   Future<bool> requestPermission() async {
+    if (!supported) return false;
     await init();
     if (Platform.isIOS) {
       final ios = _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
@@ -65,6 +70,7 @@ class Notifier {
   }
 
   Future<void> test() async {
+    if (!supported) return;
     await init();
     await _plugin.show(9999, 'AthanTime', "Alerts are working. You'll get one at each prayer you've turned on.",
         _details(AlertMode.sound));
@@ -72,6 +78,7 @@ class Notifier {
 
   /// Replaces every pending alert with ones for the next few days.
   Future<void> reschedule(Prefs p) async {
+    if (!supported) return;
     await init();
     await _plugin.cancelAll();
     if (!p.notify || p.place == null) return;

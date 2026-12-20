@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:geocoding/geocoding.dart' as geo;
 import 'package:geolocator/geolocator.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hijri/hijri_calendar.dart';
 
 import 'astro.dart';
 import 'notifications.dart';
+import 'places.dart';
 import 'prefs.dart';
 import 'sheets.dart';
 import 'sky.dart';
@@ -147,15 +147,7 @@ class HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
-  static Future<String> placeName(double lat, double lng) async {
-    try {
-      final pm = (await geo.placemarkFromCoordinates(lat, lng)).first;
-      final city = [pm.locality, pm.subAdministrativeArea].firstWhere((s) => s != null && s.isNotEmpty, orElse: () => '');
-      return [city, pm.administrativeArea ?? pm.country ?? ''].where((s) => s != null && s.isNotEmpty).join(', ');
-    } catch (_) {
-      return '';
-    }
-  }
+  static Future<String> placeName(double lat, double lng) => Places.name(lat, lng);
 
   // ------------------------------------------------------------ helpers
   ({Prayer cur, Prayer next}) curNext() {

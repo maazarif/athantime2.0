@@ -75,3 +75,36 @@ jobs:
           python3 tool/patch_platforms.py
       - run: flutter pub get
       - run: flutter build ios --release --no-codesign
+
+  web:
+    name: Web preview (published to /app/)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    defaults:
+      run:
+        working-directory: flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Add web platform folder (first run only)
+        run: |
+          if [ ! -d web ]; then
+            flutter create --org com.maazarif --project-name athantime --platforms web .
+            python3 tool/patch_platforms.py
+          fi
+      - run: flutter pub get
+      - run: flutter build web --release --base-href /athantime2.0/app/
+      - name: Publish to the site's /app/ folder
+        run: |
+          rm -rf ../app && cp -R build/web ../app
+          cd ..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app flutter/web flutter/.metadata
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Flutter web preview to /app/"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          fi

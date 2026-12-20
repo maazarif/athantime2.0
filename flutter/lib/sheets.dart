@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:geocoding/geocoding.dart' as geo;
 import 'package:google_fonts/google_fonts.dart';
 
 import 'astro.dart';
 import 'main.dart';
 import 'notifications.dart';
+import 'places.dart';
 import 'prefs.dart';
 
 const _sheetBg = Color(0xF7121A2E);
@@ -132,17 +132,7 @@ Future<void> showSettingsSheet(BuildContext context, HomePageState home) {
     Future<void> doSearch(String q) async {
       if (q.trim().length < 2) return;
       setSheet(() => searching = true);
-      try {
-        final locs = await geo.locationFromAddress(q.trim());
-        final found = <Place>[];
-        for (final l in locs.take(5)) {
-          final name = await HomePageState.placeName(l.latitude, l.longitude);
-          found.add(Place(double.parse(l.latitude.toStringAsFixed(4)), double.parse(l.longitude.toStringAsFixed(4)), name.isEmpty ? q.trim() : name));
-        }
-        results = found;
-      } catch (_) {
-        results = [];
-      }
+      results = await Places.search(q);
       setSheet(() => searching = false);
     }
 
@@ -240,7 +230,9 @@ Future<void> showSettingsSheet(BuildContext context, HomePageState home) {
               },
               child: const Text('Send a test alert', style: TextStyle(color: _switchOn, fontSize: 15)),
             )),
-          ], foot: 'Tap the bell next to any prayer to choose its sound and reminder. Alerts are scheduled a week ahead, so they arrive even when AthanTime is closed. Open the app now and then to keep them topped up.'),
+          ], foot: Notifier.supported
+              ? 'Tap the bell next to any prayer to choose its sound and reminder. Alerts are scheduled a week ahead, so they arrive even when AthanTime is closed. Open the app now and then to keep them topped up.'
+              : 'This is the web preview, which can’t send alerts. Install the phone app to get them.'),
           _group('Display', [
             _row('Time format', _seg<bool>(const [(false, '12h'), (true, '24h')], p.use24h, (v) => update(() => p.use24h = v))),
           ]),
