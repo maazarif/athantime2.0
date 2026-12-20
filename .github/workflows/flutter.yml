@@ -52,7 +52,11 @@ jobs:
           git add android ios .metadata .gitignore test 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Add generated Flutter platform folders [skip ci]"
-            git push
+            for i in 1 2 3; do
+              if git pull --rebase --autostash -q && git push; then exit 0; fi
+              sleep 5
+            done
+            exit 1
           fi
 
   ios:
