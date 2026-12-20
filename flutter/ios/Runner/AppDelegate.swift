@@ -1,5 +1,6 @@
 import Flutter
 import UserNotifications
+import UserNotifications
 import UIKit
 
 @main
