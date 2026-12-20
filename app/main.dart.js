@@ -27038,7 +27038,7 @@ $iJi:1}
 A.aom.prototype={
 $1(a){var s=A.cB().b
 s=s==null?null:s.canvasKitBaseUrl
-return(s==null?"https://www.gstatic.com/flutter-canvaskit/95122026668d749d712dbdb069255e7385e5029f/":s)+a},
+return(s==null?"canvaskit/":s)+a},
 $S:105}
 A.GM.prototype={
 l(){if(this.b)return

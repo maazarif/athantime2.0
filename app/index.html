@@ -1,58 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="/athantime2.0/app/">
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
-
-  <!-- iOS meta tags & icons -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="AthanTime 2.0: prayer times with a live sky.">
+  <meta name="theme-color" content="#0C1730">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="athantime">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AthanTime">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>athantime</title>
   <link rel="manifest" href="manifest.json">
+  <title>AthanTime</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #1B2A4E; }
+    body { background: linear-gradient(180deg, #0C1730 0%, #1B2A4E 55%, #2E2A5A 100%); }
+    #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+            font-family: -apple-system, system-ui, sans-serif; color: rgba(255,255,255,.75); font-size: 15px; text-align: center; padding: 24px; }
+    #boot .moon { width: 64px; height: 64px; border-radius: 50%; background: #E6EAEC; box-shadow: 0 0 40px 10px rgba(207,224,240,.3); }
+    #boot pre { white-space: pre-wrap; font-size: 12px; color: #FFD9A8; max-width: 90vw; text-align: left; }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="boot"><div class="moon"></div><div id="bootMsg">Loading AthanTime…</div></div>
+  <script>
+    // Show what went wrong instead of a blank page.
+    function bootError(msg) {
+      var m = document.getElementById('bootMsg');
+      if (m) m.innerHTML = "AthanTime couldn't start. Try reloading.<pre></pre>", m.querySelector('pre').textContent = String(msg).slice(0, 600);
+    }
+    window.addEventListener('error', function (e) { if (document.getElementById('boot')) bootError(e.message || e); });
+    window.addEventListener('unhandledrejection', function (e) { if (document.getElementById('boot')) bootError(e.reason && (e.reason.message || e.reason)); });
+    // Remove the loading screen once Flutter has drawn its first frame.
+    window.addEventListener('flutter-first-frame', function () { var b = document.getElementById('boot'); if (b) b.remove(); });
+    setTimeout(function () { if (document.getElementById('boot')) document.getElementById('bootMsg').textContent = 'Still loading… (the first visit downloads about 10 MB)'; }, 8000);
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
