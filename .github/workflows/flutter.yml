@@ -106,5 +106,9 @@ jobs:
           git add app flutter/web flutter/.metadata
           if ! git diff --cached --quiet; then
             git commit -m "Publish Flutter web preview to /app/"
-            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+            for i in 1 2 3; do
+              if git pull --rebase --autostash -q && git push; then exit 0; fi
+              sleep 5
+            done
+            exit 1
           fi
